@@ -68,6 +68,12 @@ ska kunna observera och justera uppgiftsprioritering utan direktåtkomst till ba
 - **PAFE-FR-03.2** Förhandsgranskningen ska uppdateras automatiskt när specifikationen ändras,
   så länge förhandsgranskningspanelen är öppen.
 
+### PAFE-FR-04 — Navigering
+
+- **PAFE-FR-04.1** Ett klick på "Rimfrost Admin" i headern ska visa startsidan (listan med
+  operativa uppgifter) från vilken vy som helst. Står administratören redan på listan ska den
+  hämtas om. Länken ska ha pekare och synlig fokusmarkering som en vanlig länk. (DBG-FR-02.1)
+
 ---
 
 ## Icke-funktionella krav
