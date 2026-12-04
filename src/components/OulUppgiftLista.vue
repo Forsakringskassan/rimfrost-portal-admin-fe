@@ -65,7 +65,7 @@ async function handleConfirmMove(handlaggarId: HandlaggarId): Promise<void> {
     }
   } catch (err) {
     if (err instanceof SidBlockedError) {
-      await visaSidNekadModal();
+      await visaSidNekadModal(err.message);
       return;
     }
     moveError.value = `Kunde inte flytta uppgift ${uppgiftId.slice(-8)}.`;
@@ -77,12 +77,11 @@ async function handleConfirmMove(handlaggarId: HandlaggarId): Promise<void> {
  * text ovanför tabellen, som lätt missas (PAFE-FR-01.8). Uppgiften och
  * listan lämnas orörda.
  */
-async function visaSidNekadModal(): Promise<void> {
+async function visaSidNekadModal(text: string): Promise<void> {
   await openModal(FConfirmModal, {
     props: {
       heading: "Flytten kunde inte genomföras",
-      content:
-        "Uppgiften är SID-märkt och den valda handläggaren saknar SID-behörighet. Uppgiften ligger kvar hos den tidigare handläggaren.",
+      content: text,
       buttons: [{ label: "OK", event: "confirm", type: "primary" }],
     },
   });
