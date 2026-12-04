@@ -2,11 +2,13 @@
 import { computed, onMounted, ref } from "vue";
 import type { SortOrder } from "@fkui/vue";
 import {
+  FConfirmModal,
   FInteractiveTable,
   FLoader,
   FSortFilterDataset,
   FTableButton,
   FTableColumn,
+  useModal,
 } from "@fkui/vue";
 import { useOulStore } from "../stores/oul-store";
 import type { HandlaggarId, Handlaggare, OperativUppgiftItem } from "../types";
@@ -17,6 +19,7 @@ import { SidBlockedError, updateUppgift } from "../utils/update-uppgift";
 import FlyttaHandlaggareModal from "./FlyttaHandlaggareModal.vue";
 
 const store = useOulStore();
+const { openModal } = useModal();
 
 const unassigningIds = ref(new Set<string>());
 const unassignError = ref<string | null>(null);
@@ -61,11 +64,28 @@ async function handleConfirmMove(handlaggarId: HandlaggarId): Promise<void> {
       store.updateUppgift(updated);
     }
   } catch (err) {
-    moveError.value =
-      err instanceof SidBlockedError
-        ? err.message
-        : `Kunde inte flytta uppgift ${uppgiftId.slice(-8)}.`;
+    if (err instanceof SidBlockedError) {
+      await visaSidNekadModal();
+      return;
+    }
+    moveError.value = `Kunde inte flytta uppgift ${uppgiftId.slice(-8)}.`;
   }
+}
+
+/**
+ * En SID-nekad flytt visas i ett modalt fönster i stället för som en rad
+ * text ovanför tabellen, som lätt missas (PAFE-FR-01.8). Uppgiften och
+ * listan lämnas orörda.
+ */
+async function visaSidNekadModal(): Promise<void> {
+  await openModal(FConfirmModal, {
+    props: {
+      heading: "Flytten kunde inte genomföras",
+      content:
+        "Uppgiften är SID-märkt och den valda handläggaren saknar SID-behörighet. Uppgiften ligger kvar hos den tidigare handläggaren.",
+      buttons: [{ label: "OK", event: "confirm", type: "primary" }],
+    },
+  });
 }
 
 function formatDate(dateString: string): string {
