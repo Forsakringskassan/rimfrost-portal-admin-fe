@@ -107,7 +107,7 @@ describe("getOulUppgifter", () => {
     expect(store.isLoading).toBe(false);
   });
 
-  it("aborts the request with a timeout signal", async () => {
+  it("passes an AbortSignal so the request can time out", async () => {
     // eslint-disable-next-line camelcase -- API uses snake_case
     mockFetch({ total: 0, operativa_uppgifter: [] });
     await getOulUppgifter();

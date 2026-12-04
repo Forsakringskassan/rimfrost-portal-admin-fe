@@ -1,6 +1,21 @@
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- window.__PORTAL_ADMIN_FE_ENV__ is injected at runtime via runtime-config.js and has no type definition
 const runtimeEnv = (window as any).__PORTAL_ADMIN_FE_ENV__ ?? {};
 
+const STANDARD_TIDSGRANS_MS = 15_000;
+
+/**
+ * Tidsgräns i millisekunder för hämtning av uppgiftslistan (GET /admin/tasks).
+ * Övriga BFF-anrop har ännu ingen tidsgräns. Ogiltiga värden (inte ett
+ * positivt tal) ger standardvärdet 15 s.
+ */
+function tidsgransMs(): number {
+  const varde = Number(
+    runtimeEnv.RUNTIME_REQUEST_TIMEOUT_MS ??
+      import.meta.env.VITE_REQUEST_TIMEOUT_MS,
+  );
+  return Number.isFinite(varde) && varde > 0 ? varde : STANDARD_TIDSGRANS_MS;
+}
+
 /**
  * Centralized environment configuration.
  *
@@ -12,20 +27,6 @@ const runtimeEnv = (window as any).__PORTAL_ADMIN_FE_ENV__ ?? {};
  * Federation remote/host alongside others, a shared global would let its
  * config leak into — or be clobbered by — theirs.
  */
-const STANDARD_TIDSGRANS_MS = 15_000;
-
-/**
- * Tidsgräns i millisekunder för anrop till BFF:en. Ogiltiga värden (inte ett
- * positivt tal) ger standardvärdet 15 s.
- */
-function tidsgransMs(): number {
-  const varde = Number(
-    runtimeEnv.RUNTIME_REQUEST_TIMEOUT_MS ??
-      import.meta.env.VITE_REQUEST_TIMEOUT_MS,
-  );
-  return Number.isFinite(varde) && varde > 0 ? varde : STANDARD_TIDSGRANS_MS;
-}
-
 export const env = {
   bffUrl: runtimeEnv.RUNTIME_BFF_URL || import.meta.env.VITE_BFF_URL || "",
   requestTimeoutMs: tidsgransMs(),

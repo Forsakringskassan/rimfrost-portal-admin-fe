@@ -19,6 +19,9 @@ test.describe("uppgiftslistan när BFF:en inte svarar", () => {
     await page.route("**/admin/tasks", () => {
       // svarar aldrig, som när klustret hänger
     });
+    await page.route("**/admin/handlaggare", async (route) => {
+      await route.fulfill({ status: 502, json: {} });
+    });
 
     await page.goto("/");
 
@@ -29,10 +32,27 @@ test.describe("uppgiftslistan när BFF:en inte svarar", () => {
     await expect(forsokIgen).toBeVisible();
 
     await page.unroute("**/admin/tasks");
-    await mockAdminApis(page, [mockUppgift]);
+    await page.unroute("**/admin/handlaggare");
+    await mockAdminApis(page, [
+      { ...mockUppgift, handlaggarId: { typId: "HANDLAGGARE", varde: "h-1" } },
+    ]);
+    await page.route("**/admin/handlaggare", async (route) => {
+      await route.fulfill({
+        json: {
+          handlaggare: [
+            {
+              handlaggarId: { typId: "HANDLAGGARE", varde: "h-1" },
+              fornamn: "Anna",
+              efternamn: "Andersson",
+            },
+          ],
+        },
+      });
+    });
     await forsokIgen.click();
 
     await expect(page.getByText("RTF_MANUELL")).toBeVisible();
+    await expect(page.getByText("Anna Andersson")).toBeVisible();
     await expect(
       page.getByText("Det tog för lång tid att få svar från OUL."),
     ).toBeHidden();

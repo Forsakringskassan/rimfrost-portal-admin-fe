@@ -69,11 +69,24 @@ async function handleConfirmMove(handlaggarId: HandlaggarId): Promise<void> {
   }
 }
 
+async function laddaHandlaggare(): Promise<void> {
+  try {
+    handlaggareLista.value = await getHandlaggare();
+  } catch {
+    // handläggarnamn faller tillbaka på identitetsvärdet, se handlaggareLabel
+  }
+}
+
 async function forsokIgen(): Promise<void> {
   try {
     await getOulUppgifter();
   } catch {
     // felet är redan satt i oul-store
+    return;
+  }
+  // Hängde BFF:en vid start misslyckades även handläggarlistan; hämta den igen.
+  if (handlaggareLista.value.length === 0) {
+    await laddaHandlaggare();
   }
 }
 
@@ -131,11 +144,7 @@ onMounted(async () => {
       // error already set in store
     }
   }
-  try {
-    handlaggareLista.value = await getHandlaggare();
-  } catch {
-    // handläggarnamn faller tillbaka på identitetsvärdet, se handlaggareLabel
-  }
+  await laddaHandlaggare();
 });
 </script>
 
