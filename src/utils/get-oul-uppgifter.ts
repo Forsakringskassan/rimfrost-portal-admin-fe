@@ -32,3 +32,19 @@ export async function getOulUppgifter(): Promise<void> {
     store.setLoading(false);
   }
 }
+
+/**
+ * Hämtar om listan med operativa uppgifter, t.ex. när användaren klickar på
+ * "Rimfrost Admin" och redan står på listan (PAFE-FR-04.1). Gör ingenting om
+ * en hämtning redan pågår. Fel sätts i oul-store och visas i listan.
+ */
+export async function hamtaOmOulUppgifter(): Promise<void> {
+  if (useOulStore().isLoading) {
+    return;
+  }
+  try {
+    await getOulUppgifter();
+  } catch {
+    // felet är redan satt i oul-store
+  }
+}

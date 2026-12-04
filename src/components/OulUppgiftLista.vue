@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import type { SortOrder } from "@fkui/vue";
 import {
   FInteractiveTable,
@@ -112,6 +112,18 @@ const visaTabell = computed(
     !store.error &&
     store.hasFetched &&
     store.totalUppgifter <= store.uppgiftLista.length,
+);
+
+// Vid omhämtning (t.ex. klick på "Rimfrost Admin") ska gamla fel från
+// flytt och avtilldelning inte ligga kvar över den nya listan.
+watch(
+  () => store.isLoading,
+  (laddar) => {
+    if (laddar) {
+      unassignError.value = null;
+      moveError.value = null;
+    }
+  },
 );
 
 onMounted(async () => {

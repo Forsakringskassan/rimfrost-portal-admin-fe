@@ -6,11 +6,9 @@ import {
 } from "@fkui/vue";
 import { RouterLink, useRoute } from "vue-router";
 import AdminSektioner from "./components/AdminSektioner.vue";
-import { useOulStore } from "./stores/oul-store";
-import { getOulUppgifter } from "./utils/get-oul-uppgifter";
+import { hamtaOmOulUppgifter } from "./utils/get-oul-uppgifter";
 
 const route = useRoute();
-const oulStore = useOulStore();
 
 /**
  * RouterLink gör ingenting när man klickar på den route som redan är aktiv,
@@ -27,12 +25,7 @@ function onHemlankKlick(event: MouseEvent): void {
   if (oppnasISeparatFlik || route.name !== "operativa-uppgifter") {
     return;
   }
-  if (oulStore.isLoading) {
-    return;
-  }
-  getOulUppgifter().catch(() => {
-    // felet är redan satt i oul-store och visas i listan
-  });
+  void hamtaOmOulUppgifter();
 }
 </script>
 

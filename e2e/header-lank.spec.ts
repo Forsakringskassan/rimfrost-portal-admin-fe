@@ -69,6 +69,7 @@ test.describe('headerlänken "Rimfrost Admin"', () => {
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");
     await expect(lank).toBeFocused();
-    await expect(lank).not.toHaveCSS("outline-style", "none");
+    await expect(lank).toHaveCSS("outline-style", "solid");
+    await expect(lank).toHaveCSS("outline-width", "2px");
   });
 });
