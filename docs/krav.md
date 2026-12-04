@@ -78,6 +78,9 @@ ska kunna observera och justera uppgiftsprioritering utan direktåtkomst till ba
   begripligt felmeddelande, utan att gränssnittet kraschar.
 - **PAFE-NFR-01.2** Ett 404-svar vid hämtning av en enskild resurs ska tolkas som att resursen
   inte finns, inte som ett generellt fel.
+- **PAFE-NFR-01.3** Hämtningen av uppgiftslistan ska avbrytas efter en konfigurerbar tidsgräns
+  (standard 15 s). Vid tidsgräns eller fel ska ett felmeddelande visas tillsammans med knappen
+  "Försök igen", som hämtar listan på nytt.
 
 ---
 

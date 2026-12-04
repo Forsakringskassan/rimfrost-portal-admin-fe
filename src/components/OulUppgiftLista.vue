@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from "vue";
 import type { SortOrder } from "@fkui/vue";
 import {
+  FButton,
   FInteractiveTable,
   FLoader,
   FSortFilterDataset,
@@ -65,6 +66,14 @@ async function handleConfirmMove(handlaggarId: HandlaggarId): Promise<void> {
       err instanceof SidBlockedError
         ? err.message
         : `Kunde inte flytta uppgift ${uppgiftId.slice(-8)}.`;
+  }
+}
+
+async function forsokIgen(): Promise<void> {
+  try {
+    await getOulUppgifter();
+  } catch {
+    // felet är redan satt i oul-store
   }
 }
 
@@ -142,7 +151,10 @@ onMounted(async () => {
       Hämtar uppgifter...
     </f-loader>
 
-    <p v-if="store.error" class="error-message">{{ store.error }}</p>
+    <div v-if="store.error && !store.isLoading" class="hamtningsfel">
+      <p class="error-message">{{ store.error }}</p>
+      <FButton type="button" @click="forsokIgen">Försök igen</FButton>
+    </div>
 
     <FlyttaHandlaggareModal
       v-if="movingUppgiftId"
@@ -304,5 +316,9 @@ onMounted(async () => {
 .error-message {
   color: red;
   padding: 0.5rem 0;
+}
+
+.hamtningsfel {
+  margin-top: 1rem;
 }
 </style>
