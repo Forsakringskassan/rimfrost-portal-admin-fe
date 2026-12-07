@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import type { SortOrder } from "@fkui/vue";
 import {
   FButton,
+  FConfirmModal,
   FInteractiveTable,
   FLoader,
   FSortFilterDataset,
   FTableButton,
   FTableColumn,
+  useModal,
 } from "@fkui/vue";
 import { useOulStore } from "../stores/oul-store";
 import type { HandlaggarId, Handlaggare, OperativUppgiftItem } from "../types";
@@ -18,6 +20,7 @@ import { SidBlockedError, updateUppgift } from "../utils/update-uppgift";
 import FlyttaHandlaggareModal from "./FlyttaHandlaggareModal.vue";
 
 const store = useOulStore();
+const { openModal } = useModal();
 
 const unassigningIds = ref(new Set<string>());
 const unassignError = ref<string | null>(null);
@@ -62,11 +65,27 @@ async function handleConfirmMove(handlaggarId: HandlaggarId): Promise<void> {
       store.updateUppgift(updated);
     }
   } catch (err) {
-    moveError.value =
-      err instanceof SidBlockedError
-        ? err.message
-        : `Kunde inte flytta uppgift ${uppgiftId.slice(-8)}.`;
+    if (err instanceof SidBlockedError) {
+      await visaSidNekadModal(err.message);
+      return;
+    }
+    moveError.value = `Kunde inte flytta uppgift ${uppgiftId.slice(-8)}.`;
   }
+}
+
+/**
+ * En SID-nekad flytt visas i ett modalt fönster i stället för som en rad
+ * text ovanför tabellen, som lätt missas (PAFE-FR-01.8). Uppgiften och
+ * listan lämnas orörda.
+ */
+async function visaSidNekadModal(text: string): Promise<void> {
+  await openModal(FConfirmModal, {
+    props: {
+      heading: "Flytten kunde inte genomföras",
+      content: text,
+      buttons: [{ label: "OK", event: "confirm", type: "primary" }],
+    },
+  });
 }
 
 async function laddaHandlaggare(): Promise<void> {
@@ -134,6 +153,18 @@ const visaTabell = computed(
     !store.error &&
     store.hasFetched &&
     store.totalUppgifter <= store.uppgiftLista.length,
+);
+
+// Vid omhämtning (t.ex. klick på "Rimfrost Admin") ska gamla fel från
+// flytt och avtilldelning inte ligga kvar över den nya listan.
+watch(
+  () => store.isLoading,
+  (laddar) => {
+    if (laddar) {
+      unassignError.value = null;
+      moveError.value = null;
+    }
+  },
 );
 
 onMounted(async () => {

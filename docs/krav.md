@@ -39,8 +39,10 @@ ska kunna observera och justera uppgiftsprioritering utan direktåtkomst till ba
 - **PAFE-FR-01.7** Den angivna målhandläggaren får inte vara densamma som uppgiftens nuvarande
   handläggare.
 - **PAFE-FR-01.8** Om bakomliggande tjänst nekar flytten eftersom uppgiften är SID-märkt och
-  angiven handläggare saknar SID-behörighet (HTTP 403) ska ett tydligt, specifikt felmeddelande
-  visas, skilt från ett generellt fel, och uppgiften kvarstår synligt oförändrad i listan.
+  angiven handläggare saknar SID-behörighet (HTTP 403) ska ett modalt fönster med rubriken
+  "Flytten kunde inte genomföras" förklara att uppgiften är SID-märkt och att den valda
+  handläggaren saknar SID-behörighet. Fönstret stängs med knappen "OK", och uppgiften kvarstår
+  oförändrad i listan. Andra flyttfel visas som ett generellt felmeddelande ovanför tabellen.
 
 ### PAFE-FR-02 — Sorteringsordningar
 
@@ -67,6 +69,12 @@ ska kunna observera och justera uppgiftsprioritering utan direktåtkomst till ba
   vilken ordning.
 - **PAFE-FR-03.2** Förhandsgranskningen ska uppdateras automatiskt när specifikationen ändras,
   så länge förhandsgranskningspanelen är öppen.
+
+### PAFE-FR-04 — Navigering
+
+- **PAFE-FR-04.1** Ett klick på "Rimfrost Admin" i headern ska visa startsidan (listan med
+  operativa uppgifter) från vilken vy som helst. Står administratören redan på listan ska den
+  hämtas om. Länken ska ha pekare och synlig fokusmarkering som en vanlig länk.
 
 ---
 

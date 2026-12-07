@@ -4,8 +4,29 @@ import {
   FLayoutLeftPanel,
   FPageHeader,
 } from "@fkui/vue";
-import { RouterLink } from "vue-router";
+import { RouterLink, useRoute } from "vue-router";
 import AdminSektioner from "./components/AdminSektioner.vue";
+import { hamtaOmOulUppgifter } from "./utils/get-oul-uppgifter";
+
+const route = useRoute();
+
+/**
+ * RouterLink gör ingenting när man klickar på den route som redan är aktiv,
+ * och listan cachas i oul-store. Står man redan på listan hämtas den därför
+ * om här, så att klicket alltid ger ett synligt resultat (PAFE-FR-04.1).
+ */
+function onHemlankKlick(event: MouseEvent): void {
+  const oppnasISeparatFlik =
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey;
+  if (oppnasISeparatFlik || route.name !== "operativa-uppgifter") {
+    return;
+  }
+  void hamtaOmOulUppgifter();
+}
 </script>
 
 <template>
@@ -14,12 +35,8 @@ import AdminSektioner from "./components/AdminSektioner.vue";
       <f-page-header skip-link="main-title">
         <RouterLink
           to="/operativa-uppgifter"
-          style="
-            font-weight: bold;
-            font-size: 1.25rem;
-            text-decoration: none;
-            color: inherit;
-          "
+          class="hemlank"
+          @click="onHemlankKlick"
         >
           Rimfrost Admin
         </RouterLink>
@@ -43,3 +60,23 @@ import AdminSektioner from "./components/AdminSektioner.vue";
     </template>
   </f-layout-application-template>
 </template>
+
+<style scoped>
+.hemlank {
+  font-weight: bold;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hemlank:hover {
+  text-decoration: underline;
+}
+
+.hemlank:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+</style>
