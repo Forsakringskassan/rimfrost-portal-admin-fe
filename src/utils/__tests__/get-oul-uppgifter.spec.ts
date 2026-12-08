@@ -1,7 +1,11 @@
 import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useOulStore } from "../../stores/oul-store";
-import { getOulUppgifter } from "../get-oul-uppgifter";
+import {
+  TIDSGRANS_MEDDELANDE,
+  getOulUppgifter,
+  hamtaOmOulUppgifter,
+} from "../get-oul-uppgifter";
 
 const mockItem = {
   uppgiftId: "test-001",
@@ -105,5 +109,64 @@ describe("getOulUppgifter", () => {
     const store = useOulStore();
     await getOulUppgifter();
     expect(store.isLoading).toBe(false);
+  });
+
+  it("passes an AbortSignal so the request can time out", async () => {
+    // eslint-disable-next-line camelcase -- API uses snake_case
+    mockFetch({ total: 0, operativa_uppgifter: [] });
+    await getOulUppgifter();
+    const init = vi.mocked(fetch).mock.calls[0][1];
+    expect(init?.signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it("shows a timeout message when the request times out", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockRejectedValue(
+          new DOMException("signal timed out", "TimeoutError"),
+        ),
+    );
+    const store = useOulStore();
+    await expect(getOulUppgifter()).rejects.toThrow();
+    expect(store.error).toBe(TIDSGRANS_MEDDELANDE);
+    expect(store.isLoading).toBe(false);
+  });
+});
+
+describe("hamtaOmOulUppgifter", () => {
+  beforeEach(() => {
+    setActivePinia(createPinia());
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("fetches the list again even when it has already been fetched", async () => {
+    // eslint-disable-next-line camelcase -- API uses snake_case
+    mockFetch({ total: 1, operativa_uppgifter: [mockItem] });
+    const store = useOulStore();
+    await getOulUppgifter();
+    await hamtaOmOulUppgifter();
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(store.uppgiftLista).toHaveLength(1);
+  });
+
+  it("does nothing while a fetch is already in progress", async () => {
+    mockFetch({});
+    const store = useOulStore();
+    store.setLoading(true);
+    await hamtaOmOulUppgifter();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("does not throw when the fetch fails, and sets the error in the store", async () => {
+    mockFetch({}, false);
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const store = useOulStore();
+    await expect(hamtaOmOulUppgifter()).resolves.toBeUndefined();
+    expect(store.error).not.toBeNull();
   });
 });

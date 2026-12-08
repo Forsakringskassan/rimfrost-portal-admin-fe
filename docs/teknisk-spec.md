@@ -40,10 +40,11 @@ Ingen. Gränssnittet har ingen meddelandeintegration.
 
 ## Konfiguration
 
-| Egenskap                                             | Beskrivning                     | Standardvärde                       |
-| ---------------------------------------------------- | ------------------------------- | ----------------------------------- |
-| `VITE_BFF_URL`                                       | BFF-url vid lokal utveckling    | `http://localhost:9091` (dev-proxy) |
-| `RUNTIME_BFF_URL` (`window.__PORTAL_ADMIN_FE_ENV__`) | BFF-url vid körning i container | —                                   |
+| Egenskap                                                 | Beskrivning                                   | Standardvärde                       |
+| -------------------------------------------------------- | --------------------------------------------- | ----------------------------------- |
+| `VITE_BFF_URL`                                           | BFF-url vid lokal utveckling                  | `http://localhost:9091` (dev-proxy) |
+| `RUNTIME_BFF_URL` (`window.__PORTAL_ADMIN_FE_ENV__`)     | BFF-url vid körning i container               | —                                   |
+| `VITE_REQUEST_TIMEOUT_MS` / `RUNTIME_REQUEST_TIMEOUT_MS` | Tidsgräns i ms för hämtning av uppgiftslistan | `15000`                             |
 
 ## Liveness
 

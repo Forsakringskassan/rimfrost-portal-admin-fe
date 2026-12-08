@@ -4,7 +4,7 @@ import type { OperativUppgiftItem, UpdateUppgiftRequest } from "../types";
 export class SidBlockedError extends Error {
   public constructor() {
     super(
-      "Uppgiften är SID-märkt och angiven handläggare saknar SID-behörighet — flytten kan inte genomföras.",
+      "Uppgiften är SID-märkt och den valda handläggaren saknar SID-behörighet. Uppgiften ligger kvar hos den tidigare handläggaren.",
     );
     this.name = "SidBlockedError";
   }
