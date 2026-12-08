@@ -1,7 +1,11 @@
 import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useOulStore } from "../../stores/oul-store";
-import { getOulUppgifter, hamtaOmOulUppgifter } from "../get-oul-uppgifter";
+import {
+  TIDSGRANS_MEDDELANDE,
+  getOulUppgifter,
+  hamtaOmOulUppgifter,
+} from "../get-oul-uppgifter";
 
 const mockItem = {
   uppgiftId: "test-001",
@@ -104,6 +108,29 @@ describe("getOulUppgifter", () => {
     mockFetch({ total: 0, operativa_uppgifter: [] });
     const store = useOulStore();
     await getOulUppgifter();
+    expect(store.isLoading).toBe(false);
+  });
+
+  it("passes an AbortSignal so the request can time out", async () => {
+    // eslint-disable-next-line camelcase -- API uses snake_case
+    mockFetch({ total: 0, operativa_uppgifter: [] });
+    await getOulUppgifter();
+    const init = vi.mocked(fetch).mock.calls[0][1];
+    expect(init?.signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it("shows a timeout message when the request times out", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockRejectedValue(
+          new DOMException("signal timed out", "TimeoutError"),
+        ),
+    );
+    const store = useOulStore();
+    await expect(getOulUppgifter()).rejects.toThrow();
+    expect(store.error).toBe(TIDSGRANS_MEDDELANDE);
     expect(store.isLoading).toBe(false);
   });
 });

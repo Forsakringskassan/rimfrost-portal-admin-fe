@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 import type { SortOrder } from "@fkui/vue";
 import {
+  FButton,
   FConfirmModal,
   FInteractiveTable,
   FLoader,
@@ -87,6 +88,27 @@ async function visaSidNekadModal(text: string): Promise<void> {
   });
 }
 
+async function laddaHandlaggare(): Promise<void> {
+  try {
+    handlaggareLista.value = await getHandlaggare();
+  } catch {
+    // handläggarnamn faller tillbaka på identitetsvärdet, se handlaggareLabel
+  }
+}
+
+async function forsokIgen(): Promise<void> {
+  try {
+    await getOulUppgifter();
+  } catch {
+    // felet är redan satt i oul-store
+    return;
+  }
+  // Hängde BFF:en vid start misslyckades även handläggarlistan; hämta den igen.
+  if (handlaggareLista.value.length === 0) {
+    await laddaHandlaggare();
+  }
+}
+
 function formatDate(dateString: string): string {
   if (!dateString) {
     return "—";
@@ -153,11 +175,7 @@ onMounted(async () => {
       // error already set in store
     }
   }
-  try {
-    handlaggareLista.value = await getHandlaggare();
-  } catch {
-    // handläggarnamn faller tillbaka på identitetsvärdet, se handlaggareLabel
-  }
+  await laddaHandlaggare();
 });
 </script>
 
@@ -173,7 +191,10 @@ onMounted(async () => {
       Hämtar uppgifter...
     </f-loader>
 
-    <p v-if="store.error" class="error-message">{{ store.error }}</p>
+    <div v-if="store.error && !store.isLoading" class="hamtningsfel">
+      <p class="error-message">{{ store.error }}</p>
+      <FButton type="button" @click="forsokIgen">Försök igen</FButton>
+    </div>
 
     <FlyttaHandlaggareModal
       v-if="movingUppgiftId"
@@ -335,5 +356,9 @@ onMounted(async () => {
 .error-message {
   color: red;
   padding: 0.5rem 0;
+}
+
+.hamtningsfel {
+  margin-top: 1rem;
 }
 </style>
