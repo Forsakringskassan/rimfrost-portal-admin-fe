@@ -2,6 +2,38 @@
 
 Changelog of rimfrost-portal-admin-fe.
 
+## 0.1.0 (2026-12-08)
+
+### Features
+
+-  time out the task list request and offer retry (FKPOC-1571) ([cfecb](https://github.com/Forsakringskassan/rimfrost-portal-admin-fe/commit/cfecbbcf09274ae) LisaWedin_Ductus)  
+-  show modal when a move is blocked because of SID (FKPOC-1570) ([e8e33](https://github.com/Forsakringskassan/rimfrost-portal-admin-fe/commit/e8e33c075b2ce0a) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  address review comments (FKPOC-1571) ([87043](https://github.com/Forsakringskassan/rimfrost-portal-admin-fe/commit/87043d0605664c2) LisaWedin_Ductus)  
+-  address review comments (FKPOC-1570) ([aafaf](https://github.com/Forsakringskassan/rimfrost-portal-admin-fe/commit/aafaf2b753094ac) LisaWedin_Ductus)  
+-  address review comments (FKPOC-1569) ([8ec5d](https://github.com/Forsakringskassan/rimfrost-portal-admin-fe/commit/8ec5d93e7b6ea8c) LisaWedin_Ductus)  
+-  make "Rimfrost Admin" header link always show and reload the task list (FKPOC-1569) ([f12b4](https://github.com/Forsakringskassan/rimfrost-portal-admin-fe/commit/f12b4b9a0fd9305) LisaWedin_Ductus)  
+
+### Other changes
+
+**Merge branch 'feat/FKPOC-1570-sid-modal-flytt' into feat/FKPOC-1571-tidsgrans-uppgiftslista**
+
+* # Conflicts: 
+* #	src/components/OulUppgiftLista.vue 
+* #	src/utils/__tests__/get-oul-uppgifter.spec.ts 
+
+[5dab1](https://github.com/Forsakringskassan/rimfrost-portal-admin-fe/commit/5dab1c2b2fe01be) LisaWedin_Ductus *2026-12-07 13:31:08*
+
+**Merge branch 'fix/FKPOC-1569-rimfrost-admin-lank' into feat/FKPOC-1570-sid-modal-flytt**
+
+
+[1aaf6](https://github.com/Forsakringskassan/rimfrost-portal-admin-fe/commit/1aaf68af0245e9c) LisaWedin_Ductus *2026-12-07 13:30:49*
+
+
+## rimfrost-1_3 (2026-11-23)
+
 ## 0.0.3 (2026-11-05)
 
 ### Bug Fixes
