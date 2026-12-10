@@ -14,7 +14,7 @@ export interface Constraint {
 
 export interface SorteringsordningEntry {
   constraints?: Constraint[];
-  sort_by?: SortBy;
+  sortBy?: SortBy;
 }
 
 export interface Sorteringsordning {
@@ -41,7 +41,7 @@ export interface UpdateUppgiftRequest {
 export interface UppgiftPreviewResult {
   total: number;
 
-  operativa_uppgifter: OperativUppgiftItem[];
+  operativaUppgifter: OperativUppgiftItem[];
 }
 
 export interface HandlaggarId {
@@ -60,9 +60,9 @@ export interface OperativUppgiftItem {
   handlaggningId: string;
   skapad: string;
   status: string;
-  handlaggarId: HandlaggarId | null;
-  planeradTill: string;
-  utford: string;
+  handlaggarId?: HandlaggarId | null;
+  planeradTill?: string | null;
+  utford?: string | null;
   individer: HandlaggarId[];
   regel: string;
   beskrivning: string;

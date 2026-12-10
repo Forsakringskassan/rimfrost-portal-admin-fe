@@ -24,8 +24,8 @@ export async function getOulUppgifter(): Promise<void> {
     }
 
     const data = await response.json();
-    const items = Array.isArray(data.operativa_uppgifter)
-      ? data.operativa_uppgifter.filter(
+    const items = Array.isArray(data.operativaUppgifter)
+      ? data.operativaUppgifter.filter(
           (item: { uppgiftId?: unknown }) => item?.uppgiftId != null,
         )
       : [];

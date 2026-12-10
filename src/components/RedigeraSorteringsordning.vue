@@ -170,8 +170,8 @@ function constraintToForm(c: Constraint): FormConstraint {
 function entryToForm(e: SorteringsordningEntry): FormEntry {
   return {
     constraints: (e.constraints ?? []).map(constraintToForm),
-    sortByField: e.sort_by?.field ?? "",
-    sortByDirection: e.sort_by?.direction ?? "asc",
+    sortByField: e.sortBy?.field ?? "",
+    sortByDirection: e.sortBy?.direction ?? "asc",
   };
 }
 
@@ -381,7 +381,7 @@ function buildSpec() {
       }
 
       if (e.sortByField) {
-        entry.sort_by = {
+        entry.sortBy = {
           field: e.sortByField,
           direction: e.sortByDirection,
         } as SortBy;

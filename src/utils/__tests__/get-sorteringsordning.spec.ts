@@ -1,14 +1,14 @@
-/* eslint-disable camelcase -- Allows snake case from BE */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getSorteringsordning } from "../get-sorteringsordning";
 
 const mockSorteringsordning = {
   id: "f47ac10b-0001-0001-0001-000000000001",
   skapad: "2026-06-01T10:00:00Z",
+  namn: "Standard",
   entries: [
     {
       constraints: [{ field: "status", operator: "eq", value: "Ny" }],
-      sort_by: { field: "skapad", direction: "asc" },
+      sortBy: { field: "skapad", direction: "asc" },
     },
   ],
 };
@@ -36,7 +36,7 @@ describe("getSorteringsordning", () => {
     );
     expect(result).not.toBeNull();
     expect(result?.id).toBe("f47ac10b-0001-0001-0001-000000000001");
-    expect(result?.entries[0].sort_by?.field).toBe("skapad");
+    expect(result?.entries[0].sortBy?.field).toBe("skapad");
   });
 
   it("returns null when not found (404)", async () => {

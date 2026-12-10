@@ -63,7 +63,10 @@ test.describe("uppgiftslistan när BFF:en inte svarar", () => {
     page,
   }) => {
     await page.route("**/admin/tasks", async (route) => {
-      await route.fulfill({ status: 502, json: {} });
+      await route.fulfill({
+        status: 502,
+        json: { error: "OUL går inte att nå" },
+      });
     });
 
     await page.goto("/");

@@ -1,28 +1,28 @@
-/* eslint-disable camelcase -- Allows snake case from BE */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { SorteringsordningSpec } from "../../types";
 import { previewSorteringsordning } from "../preview-sorteringsordning";
 
 const mockSpec: SorteringsordningSpec = {
+  namn: "Standard",
   entries: [
     {
       constraints: [{ field: "status", operator: "eq", value: "Ny" }],
-      sort_by: { field: "skapad", direction: "asc" },
+      sortBy: { field: "skapad", direction: "asc" },
     },
   ],
 };
 
 const mockPreviewResult = {
   total: 2,
-  operativa_uppgifter: [
+  operativaUppgifter: [
     {
       uppgiftId: "a1b2c3d4-0001-0001-0001-000000000001",
-      handlaggningId: "h-001",
-      skapad: "2025-01-10T08:00:00Z",
+      handlaggningId: "b1b2c3d4-0001-0001-0001-000000000001",
+      skapad: "2025-01-10",
       status: "Ny",
       handlaggarId: null,
-      planeradTill: "",
-      utford: "",
+      planeradTill: null,
+      utford: null,
       individer: [],
       regel: "RTF_MANUELL",
       beskrivning: "Test",
@@ -53,8 +53,8 @@ describe("previewSorteringsordning", () => {
     mockFetch(mockPreviewResult);
     const result = await previewSorteringsordning(mockSpec, 10);
     expect(result.total).toBe(2);
-    expect(result.operativa_uppgifter).toHaveLength(1);
-    expect(result.operativa_uppgifter[0].uppgiftId).toBe(
+    expect(result.operativaUppgifter).toHaveLength(1);
+    expect(result.operativaUppgifter[0].uppgiftId).toBe(
       "a1b2c3d4-0001-0001-0001-000000000001",
     );
   });

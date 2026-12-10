@@ -4,13 +4,13 @@ import type { OperativUppgiftItem } from "../../types";
 import { useOulStore } from "../oul-store";
 
 const mockUppgift: OperativUppgiftItem = {
-  uppgiftId: "test-001",
-  handlaggningId: "h-001",
-  skapad: "2025-01-10T08:00:00Z",
+  uppgiftId: "a1b2c3d4-0001-0001-0001-000000000001",
+  handlaggningId: "b1b2c3d4-0001-0001-0001-000000000001",
+  skapad: "2025-01-10",
   status: "Ny",
   handlaggarId: null,
-  planeradTill: "",
-  utford: "",
+  planeradTill: null,
+  utford: null,
   individer: [],
   regel: "RTF_MANUELL",
   beskrivning: "Test",

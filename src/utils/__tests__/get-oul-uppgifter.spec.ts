@@ -8,13 +8,13 @@ import {
 } from "../get-oul-uppgifter";
 
 const mockItem = {
-  uppgiftId: "test-001",
-  handlaggningId: "h-001",
-  skapad: "2025-01-10T08:00:00Z",
+  uppgiftId: "a1b2c3d4-0001-0001-0001-000000000001",
+  handlaggningId: "b1b2c3d4-0001-0001-0001-000000000001",
+  skapad: "2025-01-10",
   status: "Ny",
   handlaggarId: null,
-  planeradTill: "",
-  utford: "",
+  planeradTill: null,
+  utford: null,
   individer: [],
   regel: "RTF_MANUELL",
   beskrivning: "Test",
@@ -44,20 +44,20 @@ describe("getOulUppgifter", () => {
   });
 
   it("populates the store with items on success", async () => {
-    // eslint-disable-next-line camelcase -- API uses snake_case
-    mockFetch({ total: 1, operativa_uppgifter: [mockItem] });
+    mockFetch({ total: 1, operativaUppgifter: [mockItem] });
     const store = useOulStore();
     await getOulUppgifter();
     expect(store.uppgiftLista).toHaveLength(1);
-    expect(store.uppgiftLista[0].uppgiftId).toBe("test-001");
+    expect(store.uppgiftLista[0].uppgiftId).toBe(
+      "a1b2c3d4-0001-0001-0001-000000000001",
+    );
     expect(store.totalUppgifter).toBe(1);
   });
 
   it("filters out items missing uppgiftId", async () => {
     mockFetch({
       total: 2,
-      // eslint-disable-next-line camelcase -- API uses snake_case
-      operativa_uppgifter: [mockItem, { handlaggningId: "no-id" }],
+      operativaUppgifter: [mockItem, { handlaggningId: "no-id" }],
     });
     const store = useOulStore();
     await getOulUppgifter();
@@ -65,8 +65,7 @@ describe("getOulUppgifter", () => {
   });
 
   it("handles an empty list", async () => {
-    // eslint-disable-next-line camelcase -- API uses snake_case
-    mockFetch({ total: 0, operativa_uppgifter: [] });
+    mockFetch({ total: 0, operativaUppgifter: [] });
     const store = useOulStore();
     await getOulUppgifter();
     expect(store.uppgiftLista).toEqual([]);
@@ -97,23 +96,20 @@ describe("getOulUppgifter", () => {
     await getOulUppgifter().catch(() => undefined);
     expect(store.error).not.toBeNull();
 
-    // eslint-disable-next-line camelcase -- API uses snake_case
-    mockFetch({ total: 1, operativa_uppgifter: [mockItem] });
+    mockFetch({ total: 1, operativaUppgifter: [mockItem] });
     await getOulUppgifter();
     expect(store.error).toBeNull();
   });
 
   it("sets isLoading to false when done", async () => {
-    // eslint-disable-next-line camelcase -- API uses snake_case
-    mockFetch({ total: 0, operativa_uppgifter: [] });
+    mockFetch({ total: 0, operativaUppgifter: [] });
     const store = useOulStore();
     await getOulUppgifter();
     expect(store.isLoading).toBe(false);
   });
 
   it("passes an AbortSignal so the request can time out", async () => {
-    // eslint-disable-next-line camelcase -- API uses snake_case
-    mockFetch({ total: 0, operativa_uppgifter: [] });
+    mockFetch({ total: 0, operativaUppgifter: [] });
     await getOulUppgifter();
     const init = vi.mocked(fetch).mock.calls[0][1];
     expect(init?.signal).toBeInstanceOf(AbortSignal);
@@ -145,8 +141,7 @@ describe("hamtaOmOulUppgifter", () => {
   });
 
   it("fetches the list again even when it has already been fetched", async () => {
-    // eslint-disable-next-line camelcase -- API uses snake_case
-    mockFetch({ total: 1, operativa_uppgifter: [mockItem] });
+    mockFetch({ total: 1, operativaUppgifter: [mockItem] });
     const store = useOulStore();
     await getOulUppgifter();
     await hamtaOmOulUppgifter();

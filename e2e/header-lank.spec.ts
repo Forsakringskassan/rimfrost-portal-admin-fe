@@ -43,8 +43,7 @@ test.describe('headerlänken "Rimfrost Admin"', () => {
       anrop += 1;
       const uppgift =
         anrop === 1 ? mockUppgift : { ...mockUppgift, regel: "NY_REGEL" };
-      // eslint-disable-next-line camelcase -- API uses snake_case
-      await route.fulfill({ json: { operativa_uppgifter: [uppgift] } });
+      await route.fulfill({ json: { operativaUppgifter: [uppgift] } });
     });
     await gotoAdmin(page);
     await expect(page.getByText("RTF_MANUELL")).toBeVisible();
