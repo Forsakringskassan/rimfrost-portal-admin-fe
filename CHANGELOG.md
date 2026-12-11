@@ -2,6 +2,12 @@
 
 Changelog of rimfrost-portal-admin-fe.
 
+## 0.1.1 (2026-12-11)
+
+### Bug Fixes
+
+-  Adapt api types to bff openapi ([1f168](https://github.com/Forsakringskassan/rimfrost-portal-admin-fe/commit/1f168bd15d2b639) Lars Persson)  
+
 ## 0.1.0 (2026-12-08)
 
 ### Features
