@@ -1,14 +1,14 @@
-/* eslint-disable camelcase -- to bring BE in with snake case */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getSorteringsordningar } from "../get-sorteringsordningar";
 
 const mockSorteringsordning = {
   id: "f47ac10b-0001-0001-0001-000000000001",
   skapad: "2026-06-01T10:00:00Z",
+  namn: "Standard",
   entries: [
     {
       constraints: [{ field: "status", operator: "eq", value: "Ny" }],
-      sort_by: { field: "skapad", direction: "asc" },
+      sortBy: { field: "skapad", direction: "asc" },
     },
   ],
 };
@@ -37,7 +37,7 @@ describe("getSorteringsordningar", () => {
     expect(result.total).toBe(1);
     expect(result.items).toHaveLength(1);
     expect(result.items[0].id).toBe("f47ac10b-0001-0001-0001-000000000001");
-    expect(result.items[0].entries[0].sort_by?.field).toBe("skapad");
+    expect(result.items[0].entries[0].sortBy?.field).toBe("skapad");
   });
 
   it("returns empty page when OUL returns none", async () => {

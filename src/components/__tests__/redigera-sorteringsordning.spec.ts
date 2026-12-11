@@ -6,7 +6,7 @@ import RedigeraSorteringsordning from "../RedigeraSorteringsordning.vue";
 const push = vi.fn();
 
 vi.mock("vue-router", () => ({
-  useRoute: () => ({ params: { id: "so-1" } }),
+  useRoute: () => ({ params: { id: "f47ac10b-0001-0001-0001-000000000001" } }),
   useRouter: () => ({ push }),
   onBeforeRouteLeave: vi.fn(),
 }));
@@ -35,10 +35,10 @@ const { getAktivSorteringsordning } =
   await import("../../utils/get-aktiv-sorteringsordning");
 
 const sorteringsordning = {
-  id: "so-1",
+  id: "f47ac10b-0001-0001-0001-000000000001",
   namn: "Min sorteringsordning",
   skapad: "2026-06-01T10:00:00Z",
-  entries: [],
+  entries: [{ sortBy: { field: "skapad", direction: "asc" as const } }],
 };
 
 function mountView() {

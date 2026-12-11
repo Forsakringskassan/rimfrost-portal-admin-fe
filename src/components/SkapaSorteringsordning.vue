@@ -311,7 +311,7 @@ function buildSpec() {
       }
 
       if (e.sortByField) {
-        entry.sort_by = {
+        entry.sortBy = {
           field: e.sortByField,
           direction: e.sortByDirection,
         } as SortBy;

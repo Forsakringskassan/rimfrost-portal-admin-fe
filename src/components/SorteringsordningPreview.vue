@@ -36,7 +36,7 @@ async function fetchPreview(): Promise<void> {
       : { ...props.spec, namn: "Förhandsvisning" };
     const result = await previewSorteringsordning(spec, PREVIEW_LIMIT);
     total.value = result.total;
-    uppgifter.value = result.operativa_uppgifter;
+    uppgifter.value = result.operativaUppgifter;
   } catch {
     error.value = "Kunde inte hämta förhandsvisning.";
   } finally {
@@ -51,7 +51,7 @@ async function toggle(): Promise<void> {
   }
 }
 
-function formatDate(dateString: string | null): string {
+function formatDate(dateString?: string | null): string {
   if (!dateString) {
     return "—";
   }

@@ -3,12 +3,12 @@ import type { OperativUppgiftItem } from "../src/types";
 
 export const mockUppgift: OperativUppgiftItem = {
   uppgiftId: "a1b2c3d4-0001-0001-0001-000000000001",
-  handlaggningId: "h1b2c3d4-0001-0001-0001-000000000001",
-  skapad: "2025-01-10T08:00:00Z",
+  handlaggningId: "b1b2c3d4-0001-0001-0001-000000000001",
+  skapad: "2025-01-10",
   status: "Ny",
   handlaggarId: null,
-  planeradTill: "",
-  utford: "",
+  planeradTill: null,
+  utford: null,
   individer: [],
   regel: "RTF_MANUELL",
   beskrivning: "Testbeskrivning",
@@ -22,8 +22,7 @@ export async function mockAdminApis(
   uppgifter: OperativUppgiftItem[] = [mockUppgift],
 ) {
   await page.route("**/admin/tasks", async (route) => {
-    // eslint-disable-next-line camelcase -- API uses snake_case
-    await route.fulfill({ json: { operativa_uppgifter: uppgifter } });
+    await route.fulfill({ json: { operativaUppgifter: uppgifter } });
   });
 }
 

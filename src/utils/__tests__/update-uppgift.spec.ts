@@ -7,13 +7,13 @@ const mockRequest: UpdateUppgiftRequest = {
 };
 
 const mockUpdated = {
-  uppgiftId: "test-001",
-  handlaggningId: "h-001",
-  skapad: "2025-01-10T08:00:00Z",
+  uppgiftId: "a1b2c3d4-0001-0001-0001-000000000001",
+  handlaggningId: "b1b2c3d4-0001-0001-0001-000000000001",
+  skapad: "2025-01-10",
   status: "Tilldelad",
   handlaggarId: { typId: "kortnummer", varde: "12345" },
-  planeradTill: "",
-  utford: "",
+  planeradTill: null,
+  utford: null,
   individer: [],
   regel: "RTF_MANUELL",
   beskrivning: "Test",
@@ -40,9 +40,12 @@ describe("updateUppgift", () => {
 
   it("returns the updated uppgift on success", async () => {
     mockFetch(mockUpdated, 200);
-    const result = await updateUppgift("test-001", mockRequest);
+    const result = await updateUppgift(
+      "a1b2c3d4-0001-0001-0001-000000000001",
+      mockRequest,
+    );
     expect(result).not.toBeNull();
-    expect(result?.uppgiftId).toBe("test-001");
+    expect(result?.uppgiftId).toBe("a1b2c3d4-0001-0001-0001-000000000001");
     expect(result?.status).toBe("Tilldelad");
   });
 
@@ -54,10 +57,12 @@ describe("updateUppgift", () => {
     });
     vi.stubGlobal("fetch", fetchSpy);
 
-    await updateUppgift("test-001", mockRequest);
+    await updateUppgift("a1b2c3d4-0001-0001-0001-000000000001", mockRequest);
 
     expect(fetchSpy).toHaveBeenCalledWith(
-      expect.stringContaining("/admin/tasks/test-001"),
+      expect.stringContaining(
+        "/admin/tasks/a1b2c3d4-0001-0001-0001-000000000001",
+      ),
       expect.objectContaining({
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -74,16 +79,16 @@ describe("updateUppgift", () => {
 
   it("throws SidBlockedError when the SID-behörighet check rejects the move (403)", async () => {
     mockFetch({}, 403);
-    await expect(updateUppgift("test-001", mockRequest)).rejects.toThrow(
-      SidBlockedError,
-    );
+    await expect(
+      updateUppgift("a1b2c3d4-0001-0001-0001-000000000001", mockRequest),
+    ).rejects.toThrow(SidBlockedError);
   });
 
   it("throws on other HTTP errors", async () => {
     mockFetch({}, 500);
-    await expect(updateUppgift("test-001", mockRequest)).rejects.toThrow(
-      "HTTP 500",
-    );
+    await expect(
+      updateUppgift("a1b2c3d4-0001-0001-0001-000000000001", mockRequest),
+    ).rejects.toThrow("HTTP 500");
   });
 
   it("throws on network failure", async () => {
@@ -91,6 +96,8 @@ describe("updateUppgift", () => {
       "fetch",
       vi.fn().mockRejectedValue(new TypeError("Failed to fetch")),
     );
-    await expect(updateUppgift("test-001", mockRequest)).rejects.toThrow();
+    await expect(
+      updateUppgift("a1b2c3d4-0001-0001-0001-000000000001", mockRequest),
+    ).rejects.toThrow();
   });
 });

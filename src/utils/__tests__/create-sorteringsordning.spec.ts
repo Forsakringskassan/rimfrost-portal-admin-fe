@@ -1,13 +1,13 @@
-/* eslint-disable camelcase -- Allows snake case from BE */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { SorteringsordningSpec } from "../../types";
 import { createSorteringsordning } from "../create-sorteringsordning";
 
 const mockSpec: SorteringsordningSpec = {
+  namn: "Standard",
   entries: [
     {
       constraints: [{ field: "status", operator: "eq", value: "Ny" }],
-      sort_by: { field: "skapad", direction: "asc" },
+      sortBy: { field: "skapad", direction: "asc" },
     },
   ],
 };
@@ -15,6 +15,7 @@ const mockSpec: SorteringsordningSpec = {
 const mockCreated = {
   id: "f47ac10b-0001-0001-0001-000000000001",
   skapad: "2026-06-11T09:00:00Z",
+  namn: mockSpec.namn,
   entries: mockSpec.entries,
 };
 

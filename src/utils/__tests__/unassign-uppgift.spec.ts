@@ -2,13 +2,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { unassignUppgift } from "../unassign-uppgift";
 
 const mockUppgift = {
-  uppgiftId: "test-001",
-  handlaggningId: "h-001",
-  skapad: "2025-01-10T08:00:00Z",
+  uppgiftId: "a1b2c3d4-0001-0001-0001-000000000001",
+  handlaggningId: "b1b2c3d4-0001-0001-0001-000000000001",
+  skapad: "2025-01-10",
   status: "Ny",
   handlaggarId: null,
-  planeradTill: "",
-  utford: "",
+  planeradTill: null,
+  utford: null,
   individer: [],
   regel: "RTF_MANUELL",
   beskrivning: "Test",
@@ -35,9 +35,11 @@ describe("unassignUppgift", () => {
 
   it("returns the unassigned uppgift on success", async () => {
     mockFetch(mockUppgift);
-    const result = await unassignUppgift("test-001");
+    const result = await unassignUppgift(
+      "a1b2c3d4-0001-0001-0001-000000000001",
+    );
     expect(result).not.toBeNull();
-    expect(result?.uppgiftId).toBe("test-001");
+    expect(result?.uppgiftId).toBe("a1b2c3d4-0001-0001-0001-000000000001");
     expect(result?.status).toBe("Ny");
   });
 
@@ -49,10 +51,12 @@ describe("unassignUppgift", () => {
     });
     vi.stubGlobal("fetch", fetchSpy);
 
-    await unassignUppgift("test-001");
+    await unassignUppgift("a1b2c3d4-0001-0001-0001-000000000001");
 
     expect(fetchSpy).toHaveBeenCalledWith(
-      expect.stringContaining("/admin/tasks/test-001/unassign"),
+      expect.stringContaining(
+        "/admin/tasks/a1b2c3d4-0001-0001-0001-000000000001/unassign",
+      ),
       expect.objectContaining({ method: "POST" }),
     );
   });
@@ -65,7 +69,9 @@ describe("unassignUppgift", () => {
 
   it("throws on other HTTP errors", async () => {
     mockFetch({}, false, 500);
-    await expect(unassignUppgift("test-001")).rejects.toThrow("HTTP 500");
+    await expect(
+      unassignUppgift("a1b2c3d4-0001-0001-0001-000000000001"),
+    ).rejects.toThrow("HTTP 500");
   });
 
   it("throws on network failure", async () => {
@@ -73,6 +79,8 @@ describe("unassignUppgift", () => {
       "fetch",
       vi.fn().mockRejectedValue(new TypeError("Failed to fetch")),
     );
-    await expect(unassignUppgift("test-001")).rejects.toThrow();
+    await expect(
+      unassignUppgift("a1b2c3d4-0001-0001-0001-000000000001"),
+    ).rejects.toThrow();
   });
 });
