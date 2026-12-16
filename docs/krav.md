@@ -90,6 +90,13 @@ ska kunna observera och justera uppgiftsprioritering utan direktåtkomst till ba
   (standard 15 s). Vid tidsgräns eller fel ska ett felmeddelande visas tillsammans med knappen
   "Försök igen", som hämtar listan på nytt.
 
+### PAFE-NFR-02 — Designsystem
+
+- **PAFE-NFR-02.1** Alla `@fkui/*`-paket (utom `@fkui/user-lib-design`, som har egen
+  versionsserie) ska vara pinnade till exakt samma FKUI-version som Rimfrosts övriga frontends
+  (6.65.0), och låsfilen ska bara innehålla en kopia av varje (FKPOC-1640).
+- **PAFE-NFR-02.2** Alla `FButton` ska ange `size` och `variant` uttryckligen.
+
 ---
 
 ## API-gränssnitt (översikt)
