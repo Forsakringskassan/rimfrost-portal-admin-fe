@@ -63,7 +63,7 @@ function formatDate(dateString?: string | null): string {
 
 <template>
   <div class="sorteringsordning-preview">
-    <FButton type="button" variant="secondary" @click="toggle">
+    <FButton type="button" variant="secondary" size="medium" @click="toggle">
       {{ isVisible ? "Dölj förhandsvisning" : "Förhandsgranska" }}
     </FButton>
 

@@ -192,6 +192,8 @@ onUnmounted(() => {
 
     <FButton
       v-if="!isLoading && !loadFailed && sorteringsordningar.length === 0"
+      variant="primary"
+      size="medium"
       @click="router.push('/sorteringsordningar/skapa')"
     >
       Skapa ny
@@ -238,6 +240,8 @@ onUnmounted(() => {
           <template #header="{ slotClass }">
             <FButton
               :class="slotClass"
+              variant="primary"
+              size="medium"
               @click="router.push('/sorteringsordningar/skapa')"
             >
               Skapa ny

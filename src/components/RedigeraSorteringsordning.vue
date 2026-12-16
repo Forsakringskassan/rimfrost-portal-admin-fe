@@ -162,7 +162,9 @@ function constraintToForm(c: Constraint): FormConstraint {
     from: c.from ?? "",
     to: c.to ?? "",
     offsetDays: c.offset
-      ? Number.parseInt(c.offset.replace(/^-?(\d+)d$/, "$1"), 10)
+      ? // parseInt tolerates a trailing unit when the regex does not match; Number() would give NaN
+        // eslint-disable-next-line unicorn/prefer-number-coercion -- keep lenient parsing
+        Number.parseInt(c.offset.replace(/^-?(\d+)d$/, "$1"), 10)
       : 7,
   };
 }
@@ -461,6 +463,7 @@ onMounted(load);
               <FButton
                 type="button"
                 variant="tertiary"
+                size="medium"
                 :disabled="entryIndex === 0"
                 title="Flytta upp – ökar prioritet"
                 @click="moveUp(entryIndex)"
@@ -470,6 +473,7 @@ onMounted(load);
               <FButton
                 type="button"
                 variant="tertiary"
+                size="medium"
                 :disabled="entryIndex === entries.length - 1"
                 title="Flytta ned – minskar prioritet"
                 @click="moveDown(entryIndex)"
@@ -479,6 +483,7 @@ onMounted(load);
               <FButton
                 type="button"
                 variant="tertiary"
+                size="medium"
                 :disabled="entries.length === 1 || isRemoving"
                 @click="removeEntry(entryIndex)"
               >
@@ -733,8 +738,7 @@ onMounted(load);
                               {{ OPERATOR_LABELS[constraint.operator] }}
                               <strong>{{
                                 VALUE_EXAMPLES[constraint.field]
-                              }}</strong
-                              >.
+                              }}</strong>.
                             </span>
                           </p>
                         </template>
@@ -746,6 +750,7 @@ onMounted(load);
                 <FButton
                   type="button"
                   variant="tertiary"
+                  size="medium"
                   :disabled="isRemoving"
                   @click="removeConstraint(entryIndex, constraintIndex)"
                 >
@@ -756,6 +761,7 @@ onMounted(load);
               <FButton
                 type="button"
                 variant="tertiary"
+                size="medium"
                 @click="addConstraint(entryIndex)"
               >
                 + Lägg till filter
@@ -799,7 +805,12 @@ onMounted(load);
         </div>
 
         <div class="add-entry-row">
-          <FButton type="button" variant="secondary" @click="addEntry">
+          <FButton
+            type="button"
+            variant="secondary"
+            size="medium"
+            @click="addEntry"
+          >
             + Lägg till prioriteringsgrupp
           </FButton>
         </div>
@@ -835,12 +846,18 @@ onMounted(load);
         </div>
 
         <div class="form-actions">
-          <FButton type="submit" :disabled="isSubmitting">
+          <FButton
+            type="submit"
+            :disabled="isSubmitting"
+            variant="primary"
+            size="medium"
+          >
             {{ isSubmitting ? "Sparar..." : "Spara ändringar" }}
           </FButton>
           <FButton
             type="button"
             variant="secondary"
+            size="medium"
             @click="router.push('/sorteringsordningar')"
           >
             Avbryt

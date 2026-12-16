@@ -160,10 +160,12 @@ const visaTabell = computed(
 watch(
   () => store.isLoading,
   (laddar) => {
-    if (laddar) {
-      unassignError.value = null;
-      moveError.value = null;
+    if (!laddar) {
+      return;
     }
+
+    unassignError.value = null;
+    moveError.value = null;
   },
 );
 
@@ -193,7 +195,14 @@ onMounted(async () => {
 
     <div v-if="store.error && !store.isLoading" class="hamtningsfel">
       <p class="error-message">{{ store.error }}</p>
-      <FButton type="button" @click="forsokIgen">Försök igen</FButton>
+      <FButton
+        type="button"
+        variant="primary"
+        size="medium"
+        @click="forsokIgen"
+      >
+        Försök igen
+      </FButton>
     </div>
 
     <FlyttaHandlaggareModal
