@@ -1,11 +1,11 @@
 import { env } from "../config/env";
-import type { SorteringsordningSpec, UppgiftPreviewResult } from "../types";
+import type { SorteringsordningSpec, UppgiftPage } from "../types";
 
 export async function previewSorteringsordning(
   spec: SorteringsordningSpec,
   limit: number,
   offset = 0,
-): Promise<UppgiftPreviewResult> {
+): Promise<UppgiftPage> {
   const params = new URLSearchParams({
     limit: String(limit),
     offset: String(offset),

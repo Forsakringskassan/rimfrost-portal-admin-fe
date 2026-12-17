@@ -1,7 +1,7 @@
 import { type Page, test as base } from "@playwright/test";
-import type { OperativUppgiftItem } from "../src/types";
+import type { OperativUppgift } from "../src/types";
 
-export const mockUppgift: OperativUppgiftItem = {
+export const mockUppgift: OperativUppgift = {
   uppgiftId: "a1b2c3d4-0001-0001-0001-000000000001",
   handlaggningId: "b1b2c3d4-0001-0001-0001-000000000001",
   skapad: "2025-01-10",
@@ -19,7 +19,7 @@ export const mockUppgift: OperativUppgiftItem = {
 
 export async function mockAdminApis(
   page: Page,
-  uppgifter: OperativUppgiftItem[] = [mockUppgift],
+  uppgifter: OperativUppgift[] = [mockUppgift],
 ) {
   await page.route("**/admin/tasks", async (route) => {
     await route.fulfill({ json: { operativaUppgifter: uppgifter } });

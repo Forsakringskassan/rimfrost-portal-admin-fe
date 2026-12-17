@@ -12,7 +12,7 @@ import {
   useModal,
 } from "@fkui/vue";
 import { useOulStore } from "../stores/oul-store";
-import type { HandlaggarId, Handlaggare, OperativUppgiftItem } from "../types";
+import type { HandlaggarId, Handlaggare, OperativUppgift } from "../types";
 import { getHandlaggare, handlaggareKey } from "../utils/get-handlaggare";
 import { getOulUppgifter } from "../utils/get-oul-uppgifter";
 import { unassignUppgift } from "../utils/unassign-uppgift";
@@ -28,7 +28,7 @@ const moveError = ref<string | null>(null);
 const movingUppgiftId = ref<string | null>(null);
 const handlaggareLista = ref<Handlaggare[]>([]);
 
-async function handleUnassign(row: OperativUppgiftItem): Promise<void> {
+async function handleUnassign(row: OperativUppgift): Promise<void> {
   unassignError.value = null;
   unassigningIds.value.add(row.uppgiftId);
   try {
@@ -43,7 +43,7 @@ async function handleUnassign(row: OperativUppgiftItem): Promise<void> {
   }
 }
 
-function handleStartMove(row: OperativUppgiftItem): void {
+function handleStartMove(row: OperativUppgift): void {
   moveError.value = null;
   movingUppgiftId.value = row.uppgiftId;
 }
@@ -119,7 +119,7 @@ function formatDate(dateString: string): string {
   });
 }
 
-function handlaggareLabel(item: OperativUppgiftItem): string {
+function handlaggareLabel(item: OperativUppgift): string {
   if (!item.handlaggarId) {
     return "—";
   }
