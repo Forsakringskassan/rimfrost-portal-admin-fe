@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
 import { FButton, FLoader } from "@fkui/vue";
-import type { OperativUppgiftItem, SorteringsordningSpec } from "../types";
+import type { OperativUppgift, SorteringsordningSpec } from "../types";
 import { previewSorteringsordning } from "../utils/preview-sorteringsordning";
 
 const props = defineProps<{
@@ -15,7 +15,7 @@ const isVisible = ref(false);
 const isLoading = ref(false);
 const error = ref<string | null>(null);
 const total = ref(0);
-const uppgifter = ref<OperativUppgiftItem[]>([]);
+const uppgifter = ref<OperativUppgift[]>([]);
 
 watch(
   () => props.spec,

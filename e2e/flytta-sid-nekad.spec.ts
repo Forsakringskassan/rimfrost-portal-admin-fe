@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import type { Handlaggare, OperativUppgiftItem } from "../src/types";
+import type { Handlaggare, OperativUppgift } from "../src/types";
 import {
   expect,
   gotoAdmin,
@@ -20,7 +20,7 @@ const utanSid: Handlaggare = {
   efternamn: "Berg",
 };
 
-const tilldeladUppgift: OperativUppgiftItem = {
+const tilldeladUppgift: OperativUppgift = {
   ...mockUppgift,
   status: "Tilldelad",
   handlaggarId: nuvarande.handlaggarId,
