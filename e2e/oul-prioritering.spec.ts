@@ -11,7 +11,7 @@ test.describe("operativa-uppgifter", () => {
     await mockAdminApis(page);
     await gotoAdmin(page);
     await expect(
-      page.getByRole("heading", { name: "operativa-uppgifter" }),
+      page.getByRole("heading", { name: "Operativa uppgifter", level: 1 }),
     ).toBeVisible();
   });
 
@@ -40,15 +40,15 @@ test.describe("operativa-uppgifter", () => {
 
   test("visar felmeddelande när backend inte svarar", async ({ page }) => {
     await page.route("**/admin/tasks", (route) => route.abort());
-    await gotoAdmin(page).catch(() => null);
+    await page.goto("/");
     await expect(
       page.getByText("Kunde inte hämta uppgifter från OUL", { exact: false }),
     ).toBeVisible({ timeout: 10_000 });
   });
 
-  test("visar sorteringsdropdown", async ({ page }) => {
+  test("visar sökfältet ovanför tabellen", async ({ page }) => {
     await mockAdminApis(page);
     await gotoAdmin(page);
-    await expect(page.getByRole("combobox")).toBeVisible();
+    await expect(page.getByRole("textbox", { name: "Sök" })).toBeVisible();
   });
 });

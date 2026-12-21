@@ -414,6 +414,7 @@ async function handleSubmit(): Promise<void> {
             <FButton
               type="button"
               variant="tertiary"
+              size="medium"
               :disabled="entryIndex === 0"
               title="Flytta upp – ökar prioritet"
               @click="moveUp(entryIndex)"
@@ -423,6 +424,7 @@ async function handleSubmit(): Promise<void> {
             <FButton
               type="button"
               variant="tertiary"
+              size="medium"
               :disabled="entryIndex === entries.length - 1"
               title="Flytta ned – minskar prioritet"
               @click="moveDown(entryIndex)"
@@ -432,6 +434,7 @@ async function handleSubmit(): Promise<void> {
             <FButton
               type="button"
               variant="tertiary"
+              size="medium"
               :disabled="entries.length === 1 || isRemoving"
               @click="removeEntry(entryIndex)"
             >
@@ -682,8 +685,7 @@ async function handleSubmit(): Promise<void> {
                             {{ OPERATOR_LABELS[constraint.operator] }}
                             <strong>{{
                               VALUE_EXAMPLES[constraint.field]
-                            }}</strong
-                            >.
+                            }}</strong>.
                           </span>
                         </p>
                       </template>
@@ -695,6 +697,7 @@ async function handleSubmit(): Promise<void> {
               <FButton
                 type="button"
                 variant="tertiary"
+                size="medium"
                 :disabled="isRemoving"
                 @click="removeConstraint(entryIndex, constraintIndex)"
               >
@@ -705,6 +708,7 @@ async function handleSubmit(): Promise<void> {
             <FButton
               type="button"
               variant="tertiary"
+              size="medium"
               @click="addConstraint(entryIndex)"
             >
               + Lägg till filter
@@ -749,7 +753,12 @@ async function handleSubmit(): Promise<void> {
       </div>
 
       <div class="add-entry-row">
-        <FButton type="button" variant="secondary" @click="addEntry">
+        <FButton
+          type="button"
+          variant="secondary"
+          size="medium"
+          @click="addEntry"
+        >
           + Lägg till prioriteringsgrupp
         </FButton>
       </div>
@@ -781,12 +790,18 @@ async function handleSubmit(): Promise<void> {
       </div>
 
       <div class="form-actions">
-        <FButton type="submit" :disabled="isSubmitting">
+        <FButton
+          type="submit"
+          :disabled="isSubmitting"
+          variant="primary"
+          size="medium"
+        >
           {{ isSubmitting ? "Sparar..." : "Spara sorteringsordning" }}
         </FButton>
         <FButton
           type="button"
           variant="secondary"
+          size="medium"
           @click="router.push('/sorteringsordningar')"
         >
           Avbryt
