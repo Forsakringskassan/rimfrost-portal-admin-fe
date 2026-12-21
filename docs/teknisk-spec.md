@@ -14,12 +14,12 @@ src/
 ├── components/         # AdminSektioner (vänsternavigering), SorteringsordningPreview m.fl.
 ├── stores/            # Pinia: oul-store (uppgiftslista), sorteringsordning-relaterat state
 ├── utils/             # fetch-wrappers mot BFF
-└── types.ts           # Domänmodell
+└── types.ts           # Genererade typer från BFF:ens kontrakt med läsbara namn
 ```
 
 ## API-specifikationer
 
-Ingen extern OpenAPI-specifikation — kontraktet definieras av Portal Admin BFF.
+Kontraktet finns i `rimfrost-portal-admin-bff-openapi`. Typerna genereras från det med `npm run generate:api`.
 
 | Metod  | Sökväg                                | Beskrivning                           |
 | ------ | ------------------------------------- | ------------------------------------- |

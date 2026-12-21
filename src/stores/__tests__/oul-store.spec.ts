@@ -1,9 +1,9 @@
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, it } from "vitest";
-import type { OperativUppgiftItem } from "../../types";
+import type { OperativUppgift } from "../../types";
 import { useOulStore } from "../oul-store";
 
-const mockUppgift: OperativUppgiftItem = {
+const mockUppgift: OperativUppgift = {
   uppgiftId: "a1b2c3d4-0001-0001-0001-000000000001",
   handlaggningId: "b1b2c3d4-0001-0001-0001-000000000001",
   skapad: "2025-01-10",

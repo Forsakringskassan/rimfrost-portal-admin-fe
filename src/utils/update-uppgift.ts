@@ -1,5 +1,5 @@
 import { env } from "../config/env";
-import type { OperativUppgiftItem, UpdateUppgiftRequest } from "../types";
+import type { OperativUppgift, UpdateUppgiftRequest } from "../types";
 
 export class SidBlockedError extends Error {
   public constructor() {
@@ -13,7 +13,7 @@ export class SidBlockedError extends Error {
 export async function updateUppgift(
   uppgiftId: string,
   request: UpdateUppgiftRequest,
-): Promise<OperativUppgiftItem | null> {
+): Promise<OperativUppgift | null> {
   const response = await fetch(
     `${env.bffUrl}/admin/tasks/${encodeURIComponent(uppgiftId)}`,
     {

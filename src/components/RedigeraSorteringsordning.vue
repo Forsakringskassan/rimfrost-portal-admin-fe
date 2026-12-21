@@ -11,7 +11,14 @@ import {
   useModal,
 } from "@fkui/vue";
 import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
-import type { Constraint, SortBy, SorteringsordningEntry } from "../types";
+import type {
+  Constraint,
+  SorteringsordningEntry,
+  SorteringsordningField,
+  SorteringsordningFieldDate,
+  SorteringsordningFieldEq,
+  SorteringsordningFieldString,
+} from "../types";
 import { getAktivSorteringsordning } from "../utils/get-aktiv-sorteringsordning";
 import { getSorteringsordning } from "../utils/get-sorteringsordning";
 import { setAktivSorteringsordning } from "../utils/set-aktiv-sorteringsordning";
@@ -158,14 +165,15 @@ function constraintToForm(c: Constraint): FormConstraint {
   return {
     field: c.field,
     operator: c.operator,
-    value: c.value ?? "",
-    from: c.from ?? "",
-    to: c.to ?? "",
-    offsetDays: c.offset
-      ? // parseInt tolerates a trailing unit when the regex does not match; Number() would give NaN
-        // eslint-disable-next-line unicorn/prefer-number-coercion -- keep lenient parsing
-        Number.parseInt(c.offset.replace(/^-?(\d+)d$/, "$1"), 10)
-      : 7,
+    value: "value" in c ? c.value : "",
+    from: c.operator === "between" ? c.from : "",
+    to: c.operator === "between" ? c.to : "",
+    offsetDays:
+      c.operator === "offset_to_now"
+        ? // parseInt tolerates a trailing unit when the regex does not match; Number() would give NaN
+          // eslint-disable-next-line unicorn/prefer-number-coercion -- keep lenient parsing
+          Number.parseInt(c.offset.replace(/^-?(\d+)d$/, "$1"), 10)
+        : 7,
   };
 }
 
@@ -300,16 +308,20 @@ function moveUp(index: number): void {
   if (index === 0) {
     return;
   }
-  const item = entries.value.splice(index, 1)[0];
-  entries.value.splice(index - 1, 0, item);
+  const [item] = entries.value.splice(index, 1);
+  if (item) {
+    entries.value.splice(index - 1, 0, item);
+  }
 }
 
 function moveDown(index: number): void {
   if (index === entries.value.length - 1) {
     return;
   }
-  const item = entries.value.splice(index, 1)[0];
-  entries.value.splice(index + 1, 0, item);
+  const [item] = entries.value.splice(index, 1);
+  if (item) {
+    entries.value.splice(index + 1, 0, item);
+  }
 }
 
 function addConstraint(entryIndex: number): void {
@@ -361,7 +373,7 @@ function buildSpec() {
         entry.constraints = e.constraints.map((c): Constraint => {
           if (c.operator === "between") {
             return {
-              field: c.field,
+              field: c.field as SorteringsordningFieldDate,
               operator: "between",
               from: c.from,
               to: c.to,
@@ -369,14 +381,21 @@ function buildSpec() {
           }
           if (c.operator === "offset_to_now") {
             return {
-              field: c.field,
+              field: c.field as SorteringsordningFieldDate,
               operator: "offset_to_now",
               offset: `-${c.offsetDays}d`,
             };
           }
+          if (c.operator === "contains") {
+            return {
+              field: c.field as SorteringsordningFieldString,
+              operator: "contains",
+              value: c.value,
+            };
+          }
           return {
-            field: c.field,
-            operator: c.operator as "eq" | "contains",
+            field: c.field as SorteringsordningFieldEq,
+            operator: "eq",
             value: c.value,
           };
         });
@@ -384,9 +403,9 @@ function buildSpec() {
 
       if (e.sortByField) {
         entry.sortBy = {
-          field: e.sortByField,
+          field: e.sortByField as SorteringsordningField,
           direction: e.sortByDirection,
-        } as SortBy;
+        };
       }
 
       return entry;

@@ -1,5 +1,5 @@
 import { env } from "../config/env";
-import type { HandlaggarId, Handlaggare } from "../types";
+import type { HandlaggarId, Handlaggare, HandlaggareResponse } from "../types";
 
 export function handlaggareKey(id: HandlaggarId): string {
   return `${id.typId}|${id.varde}`;
@@ -12,6 +12,6 @@ export async function getHandlaggare(): Promise<Handlaggare[]> {
     throw new Error(`HTTP ${response.status}`);
   }
 
-  const data = await response.json();
+  const data: HandlaggareResponse = await response.json();
   return Array.isArray(data.handlaggare) ? data.handlaggare : [];
 }

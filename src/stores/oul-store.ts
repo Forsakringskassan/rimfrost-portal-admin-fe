@@ -1,9 +1,9 @@
 import { defineStore } from "pinia";
-import type { OperativUppgiftItem } from "../types";
+import type { OperativUppgift } from "../types";
 
 export const useOulStore = defineStore("oulStore", {
   state: () => ({
-    uppgiftLista: [] as OperativUppgiftItem[],
+    uppgiftLista: [] as OperativUppgift[],
     totalUppgifter: 0,
     isLoading: false,
     error: null as string | null,
@@ -12,7 +12,7 @@ export const useOulStore = defineStore("oulStore", {
     sortAscending: false,
   }),
   actions: {
-    setUppgiftLista(uppgiftLista: OperativUppgiftItem[], total: number) {
+    setUppgiftLista(uppgiftLista: OperativUppgift[], total: number) {
       this.uppgiftLista = uppgiftLista;
       this.totalUppgifter = total;
       this.hasFetched = true;
@@ -30,7 +30,7 @@ export const useOulStore = defineStore("oulStore", {
       this.sortAttribute = attribute;
       this.sortAscending = ascending;
     },
-    updateUppgift(updated: OperativUppgiftItem) {
+    updateUppgift(updated: OperativUppgift) {
       const index = this.uppgiftLista.findIndex(
         (u) => u.uppgiftId === updated.uppgiftId,
       );

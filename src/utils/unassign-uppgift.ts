@@ -1,9 +1,9 @@
 import { env } from "../config/env";
-import type { OperativUppgiftItem } from "../types";
+import type { OperativUppgift } from "../types";
 
 export async function unassignUppgift(
   uppgiftId: string,
-): Promise<OperativUppgiftItem | null> {
+): Promise<OperativUppgift | null> {
   const response = await fetch(
     `${env.bffUrl}/admin/tasks/${encodeURIComponent(uppgiftId)}/unassign`,
     { method: "POST" },

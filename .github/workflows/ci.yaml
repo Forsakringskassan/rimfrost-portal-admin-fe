@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  ci:
+    permissions:
+      contents: read
+      packages: write
+      pages: write
+      id-token: write
+    uses: Forsakringskassan/.github/.github/workflows/bundle-app-npm-ci-runtime-env.yaml@28e041c5b1e7332e63b70e96dff5600562549468 # main
