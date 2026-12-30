@@ -2,6 +2,12 @@
 
 Changelog of rimfrost-portal-admin-fe.
 
+## 0.2.0 (2026-12-29)
+
+### Features
+
+-  use generated types from portal-admin-bff-openapi and type-check the build (FKPOC-1592) ([338a6](https://github.com/Forsakringskassan/rimfrost-portal-admin-fe/commit/338a688e0dfc449) julolsso)  
+
 ## 0.1.1 (2026-12-11)
 
 ### Bug Fixes
